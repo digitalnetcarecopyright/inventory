@@ -960,19 +960,31 @@ function bukaFormKategori(idEdit = "") {
   });
 }
 
-function bukaFormBarang(idEdit = "") {
+async function bukaFormBarang(idEdit = "") {
+  if (!(stateMemori.kategori_barang || []).length) {
+    try {
+      await dbList(COLLECTIONS.KATEGORI_BARANG);
+      isiDropdownKategori();
+    } catch (_) {}
+  }
+
+  const daftarKat = stateMemori.kategori_barang || [];
   const dataLama = idEdit ? (stateMemori.data_barang || []).find(b => b.id === idEdit) : null;
-  const opsiKat = (stateMemori.kategori_barang || []).map(k => ({
-    value: k.id,
-    label: k.namaKategori
-  }));
+  const opsiKat = daftarKat.length
+    ? daftarKat.map(k => ({
+        value: k.id,
+        label: k.kodeKategori ? `${k.kodeKategori} - ${k.namaKategori}` : k.namaKategori
+      }))
+    : [{ value: "", label: "Belum ada kategori (tambah kategori dulu)" }];
+
+  const nilaiKategoriAwal = dataLama?.kategoriId || (daftarKat.length ? opsiKat[0].value : "");
 
   bukaModalFormDnc({
     judul: dataLama ? "Ubah Data Barang" : "Tambah Data Barang",
     fields: [
       { name: "kodeBarang", label: "Kode Barang", type: "text", value: dataLama?.kodeBarang || "", placeholder: "Contoh: BRG-001" },
       { name: "namaBarang", label: "Nama Barang", type: "text", value: dataLama?.namaBarang || "", placeholder: "Nama barang" },
-      { name: "kategoriId", label: "Kategori", type: "select", value: dataLama?.kategoriId || (opsiKat[0]?.value || ""), options: opsiKat },
+      { name: "kategoriId", label: "Kategori", type: "select", value: nilaiKategoriAwal, options: opsiKat },
       { name: "satuan", label: "Satuan", type: "text", value: dataLama?.satuan || "", placeholder: "unit, pcs, box, rim" },
       { name: "stokSaatIni", label: "Stok Saat Ini", type: "number", min: 0, step: 1, value: dataLama?.stokSaatIni ?? 0 },
       { name: "stokMinimum", label: "Stok Minimum", type: "number", min: 0, step: 1, value: dataLama?.stokMinimum ?? 0 },
@@ -980,8 +992,11 @@ function bukaFormBarang(idEdit = "") {
       { name: "lokasiSimpan", label: "Lokasi Simpan", type: "text", value: dataLama?.lokasiSimpan || "", placeholder: "Contoh: Rak A-01" }
     ],
     onSubmit: async data => {
-      if (!data.kodeBarang || !data.namaBarang || !data.kategoriId || !data.satuan) {
-        throw new Error("Kode barang, nama barang, kategori, dan satuan wajib diisi.");
+      if (!data.kodeBarang || !data.namaBarang || !data.satuan) {
+        throw new Error("Kode barang, nama barang, dan satuan wajib diisi.");
+      }
+      if (!data.kategoriId || !daftarKat.some(k => k.id === data.kategoriId)) {
+        throw new Error("Pilih kategori barang yang valid. Jika belum ada, tambahkan kategori terlebih dahulu.");
       }
       if (Number(data.stokSaatIni) < 0 || Number(data.stokMinimum) < 0 || Number(data.hargaSatuan) < 0) {
         throw new Error("Nilai stok dan harga tidak boleh kurang dari 0.");
@@ -1438,7 +1453,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.getElementById("dnc-btn-refresh-m4")?.addEventListener("click", () => muatBarangKeluar(true));
 
   document.getElementById("dnc-btn-tambah-kategori")?.addEventListener("click", () => bukaFormKategori(""));
-  document.getElementById("dnc-btn-tambah-barang")?.addEventListener("click", () => bukaFormBarang(""));
+  document.getElementById("dnc-btn-tambah-barang")?.addEventListener("click", async () => { await bukaFormBarang(""); });
   document.getElementById("dnc-filter-kategori")?.addEventListener("change", renderTabelBarangTersaring);
   document.getElementById("dnc-filter-status-stok")?.addEventListener("change", renderTabelBarangTersaring);
   pasangDebounce("dnc-cari-barang", renderTabelBarangTersaring);
