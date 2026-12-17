@@ -1,0 +1,647 @@
+<!-- DigitalNetCare@copyright -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0D9488">
+  <title>Sistem Manajemen Inventaris Barang - DigitalNetCare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230D9488' stroke-width='2'%3E%3Cpath d='M3 7l9-4 9 4-9 4-9-4z'/%3E%3Cpath d='M3 17l9 4 9-4'/%3E%3Cpath d='M3 12l9 4 9-4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- ===== BLOK: DNC_SVG_SPRITE ===== -->
+  <svg style="display:none" aria-hidden="true">
+    <symbol id="icon-warehouse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 21h18"></path>
+      <path d="M5 21V7l7-4 7 4v14"></path>
+      <path d="M9 21v-6h6v6"></path>
+      <path d="M9 10h6"></path>
+    </symbol>
+    <symbol id="icon-dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+      <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+      <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+      <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+    </symbol>
+    <symbol id="icon-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+      <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+      <line x1="12" y1="22.08" x2="12" y2="12"></line>
+    </symbol>
+    <symbol id="icon-arrow-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3v12"></path>
+      <path d="M7 10l5 5 5-5"></path>
+      <path d="M4 21h16"></path>
+    </symbol>
+    <symbol id="icon-arrow-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 21V9"></path>
+      <path d="M7 14l5-5 5 5"></path>
+      <path d="M4 3h16"></path>
+    </symbol>
+    <symbol id="icon-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 3v5h5"></path>
+      <path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"></path>
+      <path d="M12 7v5l4 2"></path>
+    </symbol>
+    <symbol id="icon-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="1"></circle>
+      <circle cx="19" cy="12" r="1"></circle>
+      <circle cx="5" cy="12" r="1"></circle>
+    </symbol>
+    <symbol id="icon-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+      <polyline points="16 17 21 12 16 7"></polyline>
+      <line x1="21" y1="12" x2="9" y2="12"></line>
+    </symbol>
+    <symbol id="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+      <circle cx="12" cy="12" r="3"></circle>
+    </symbol>
+    <symbol id="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+      <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+      <line x1="1" y1="1" x2="23" y2="23"></line>
+    </symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="5" x2="12" y2="19"></line>
+      <line x1="5" y1="12" x2="19" y2="12"></line>
+    </symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="23 4 23 10 17 10"></polyline>
+      <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+    </symbol>
+  </svg>
+
+  <!-- ===== BLOK: DNC_HALAMAN_LOGIN ===== -->
+  <section id="dnc-halaman-login" class="dnc-halaman-login" aria-label="Halaman Login">
+    <div class="dnc-panel-brand">
+      <div>
+        <div class="dnc-merek-baris">
+          <div class="dnc-merek-lencana">
+            <svg class="dnc-ikon" aria-hidden="true"><use href="#icon-warehouse"></use></svg>
+          </div>
+          <div>
+            <p class="dnc-merek-judul">Sistem Manajemen Inventaris Barang</p>
+            <p class="dnc-merek-sub">Kontrol Stok &amp; Audit Mutasi Terpusat</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="dnc-ilustrasi-gudang">
+        <div class="dnc-lingkaran-visual">
+          <svg style="width:36px;height:36px" aria-hidden="true"><use href="#icon-box"></use></svg>
+        </div>
+        <h2>Visibilitas Stok Akurat Setiap Saat</h2>
+        <p>Pantau ketersediaan unit, peringatan batas minimum, dan riwayat transaksi barang masuk serta keluar secara konsisten.</p>
+        <ul class="dnc-daftar-poin">
+          <li>Perhitungan stok otomatis dengan validasi batas minimum</li>
+          <li>Pencatatan barang masuk dan keluar terstruktur</li>
+          <li>Riwayat mutasi lengkap dan pengelolaan akun pengguna</li>
+        </ul>
+      </div>
+
+      <footer class="dnc-footer">DigitalNetCare@copyright</footer>
+    </div>
+
+    <div class="dnc-area-form-login">
+      <div class="dnc-kotak-form-login">
+        <h1>Masuk Sistem</h1>
+        <p class="dnc-deskripsi-login">Gunakan akun Admin terdaftar untuk mengakses data inventaris.</p>
+
+        <div id="dnc-preview-login-slot"></div>
+
+        <form id="dnc-form-login" novalidate>
+          <div class="dnc-grup-field">
+            <label for="dnc-login-email" class="dnc-label">Email</label>
+            <input type="email" id="dnc-login-email" class="dnc-input" placeholder="nama@domain.com" autocomplete="username" required>
+          </div>
+
+          <div class="dnc-grup-field">
+            <label for="dnc-login-password" class="dnc-label">Password</label>
+            <div class="dnc-wadah-input-password">
+              <input type="password" id="dnc-login-password" class="dnc-input" placeholder="Masukkan password" autocomplete="current-password" required>
+              <button type="button" id="dnc-btn-toggle-password" class="dnc-tombol-mata" aria-label="Tampilkan atau sembunyikan password">
+                <svg class="dnc-ikon" aria-hidden="true"><use href="#icon-eye"></use></svg>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" id="dnc-btn-masuk" class="dnc-tombol dnc-tombol-utama dnc-penuh">Masuk</button>
+        </form>
+      </div>
+
+      <footer class="dnc-footer">DigitalNetCare@copyright</footer>
+    </div>
+  </section>
+
+  <!-- ===== BLOK: DNC_KERANGKA_APLIKASI ===== -->
+  <div id="dnc-kerangka-aplikasi" class="dnc-kerangka-aplikasi dnc-disembunyikan">
+    <header class="dnc-bilah-atas-hp">
+      <span class="dnc-bilah-atas-judul">Inventaris Barang</span>
+      <div class="dnc-bilah-atas-kanan">
+        <span id="dnc-nama-pengguna-hp" class="dnc-nama-hp">Admin</span>
+        <button type="button" class="dnc-tombol dnc-tombol-sekunder dnc-tombol-kecil dnc-btn-keluar" aria-label="Keluar dari aplikasi">
+          <svg class="dnc-ikon" aria-hidden="true"><use href="#icon-logout"></use></svg>
+          <span>Keluar</span>
+        </button>
+      </div>
+    </header>
+
+    <aside class="dnc-sidebar" aria-label="Navigasi Utama">
+      <div>
+        <div class="dnc-sidebar-kepala">
+          <div class="dnc-merek-baris">
+            <div class="dnc-merek-lencana">
+              <svg class="dnc-ikon" aria-hidden="true"><use href="#icon-warehouse"></use></svg>
+            </div>
+            <div>
+              <p class="dnc-merek-judul" style="font-size:15px">Inventaris Barang</p>
+              <p class="dnc-merek-sub">Manajemen Stok</p>
+            </div>
+          </div>
+        </div>
+
+        <nav class="dnc-sidebar-nav">
+          <button type="button" class="dnc-nav-item aktif" data-menu="DNC-M1">
+            <svg class="dnc-ikon" aria-hidden="true"><use href="#icon-dashboard"></use></svg>
+            <span>Dashboard</span>
+          </button>
+          <button type="button" class="dnc-nav-item" data-menu="DNC-M2">
+            <svg class="dnc-ikon" aria-hidden="true"><use href="#icon-box"></use></svg>
+            <span>Data Barang &amp; Kategori</span>
+          </button>
+          <button type="button" class="dnc-nav-item" data-menu="DNC-M3">
+            <svg class="dnc-ikon" aria-hidden="true"><use href="#icon-arrow-in"></use></svg>
+            <span>Barang Masuk</span>
+          </button>
+          <button type="button" class="dnc-nav-item" data-menu="DNC-M4">
+            <svg class="dnc-ikon" aria-hidden="true"><use href="#icon-arrow-out"></use></svg>
+            <span>Barang Keluar</span>
+          </button>
+          <button type="button" class="dnc-nav-item" data-menu="DNC-M5">
+            <svg class="dnc-ikon" aria-hidden="true"><use href="#icon-history"></use></svg>
+            <span>Riwayat &amp; Pengguna</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="dnc-sidebar-kaki">
+        <div class="dnc-info-pengguna">
+          <span id="dnc-nama-pengguna-desktop" class="dnc-nama-pengguna">Admin</span>
+          <span id="dnc-role-pengguna-desktop" class="dnc-peran-pengguna">ADMIN</span>
+        </div>
+        <button type="button" class="dnc-tombol dnc-tombol-sekunder dnc-penuh dnc-btn-keluar">
+          <svg class="dnc-ikon" aria-hidden="true"><use href="#icon-logout"></use></svg>
+          <span>Keluar</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="dnc-area-konten">
+      <div>
+        <div id="dnc-preview-app-slot"></div>
+
+        <!-- DNC-M1: Dashboard -->
+        <section id="menu-DNC-M1" class="dnc-halaman-menu" aria-label="Dashboard">
+          <div class="dnc-kepala-halaman">
+            <div>
+              <h1 class="dnc-judul-halaman">Dashboard</h1>
+              <p class="dnc-subjudul-halaman">Ringkasan stok, tren mutasi, dan peringatan batas minimum barang</p>
+            </div>
+            <button type="button" id="dnc-btn-refresh-m1" class="dnc-tombol dnc-tombol-sekunder">
+              <svg class="dnc-ikon" aria-hidden="true"><use href="#icon-refresh"></use></svg>
+              <span>Muat ulang</span>
+            </button>
+          </div>
+
+          <div class="dnc-grid-kpi">
+            <div class="dnc-kartu dnc-kartu-kpi">
+              <span class="dnc-label-kpi">Jenis Barang Aktif</span>
+              <span id="dnc-kpi-jenis-barang" class="dnc-nilai-kpi">0</span>
+            </div>
+            <div class="dnc-kartu dnc-kartu-kpi">
+              <span class="dnc-label-kpi">Total Unit Stok Tersedia</span>
+              <span id="dnc-kpi-total-stok" class="dnc-nilai-kpi">0</span>
+            </div>
+            <div class="dnc-kartu dnc-kartu-kpi peringatan">
+              <span class="dnc-label-kpi">Barang Stok Menipis</span>
+              <span id="dnc-kpi-stok-menipis" class="dnc-nilai-kpi">0</span>
+            </div>
+            <div class="dnc-kartu dnc-kartu-kpi">
+              <span class="dnc-label-kpi">Transaksi Bulan Ini</span>
+              <span id="dnc-kpi-transaksi-bulan" class="dnc-nilai-kpi">0</span>
+            </div>
+          </div>
+
+          <div class="dnc-grid-dua">
+            <div class="dnc-kartu">
+              <h2 class="dnc-judul-kartu">Komposisi Stok per Kategori</h2>
+              <div class="dnc-wadah-grafik">
+                <canvas id="dnc-grafik-kategori"></canvas>
+              </div>
+            </div>
+            <div class="dnc-kartu">
+              <h2 class="dnc-judul-kartu">Tren Barang Masuk vs Keluar</h2>
+              <div class="dnc-wadah-grafik">
+                <canvas id="dnc-grafik-mutasi"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="dnc-kartu">
+            <h2 class="dnc-judul-kartu">Peringatan Stok Menipis atau Habis</h2>
+            <div class="dnc-pembungkus-tabel">
+              <table class="dnc-tabel">
+                <thead>
+                  <tr>
+                    <th>Kode Barang</th>
+                    <th>Nama Barang</th>
+                    <th>Kategori</th>
+                    <th>Stok Saat Ini</th>
+                    <th>Stok Minimum</th>
+                    <th>Status</th>
+                    <th>Aksi Cepat</th>
+                  </tr>
+                </thead>
+                <tbody id="dnc-tbody-peringatan"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- DNC-M2: Data Barang & Kategori -->
+        <section id="menu-DNC-M2" class="dnc-halaman-menu dnc-disembunyikan" aria-label="Data Barang dan Kategori">
+          <div class="dnc-kepala-halaman">
+            <div>
+              <h1 class="dnc-judul-halaman">Data Barang &amp; Kategori</h1>
+              <p class="dnc-subjudul-halaman">Kelola katalog induk barang dan klasifikasi kategori inventaris</p>
+            </div>
+            <div class="dnc-aksi-baris">
+              <button type="button" id="dnc-btn-tambah-kategori" class="dnc-tombol dnc-tombol-sekunder">
+                <svg class="dnc-ikon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+                <span>Tambah Kategori</span>
+              </button>
+              <button type="button" id="dnc-btn-tambah-barang" class="dnc-tombol dnc-tombol-utama">
+                <svg class="dnc-ikon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+                <span>Tambah Barang</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="dnc-kartu">
+            <div class="dnc-toolbar">
+              <div class="dnc-filter-kiri">
+                <input type="text" id="dnc-cari-barang" class="dnc-input" placeholder="Cari kode atau nama barang...">
+                <select id="dnc-filter-kategori" class="dnc-select" aria-label="Filter kategori barang">
+                  <option value="">Semua Kategori</option>
+                </select>
+                <select id="dnc-filter-status-stok" class="dnc-select" aria-label="Filter status stok">
+                  <option value="">Semua Status Stok</option>
+                  <option value="aman">Aman</option>
+                  <option value="menipis">Menipis</option>
+                  <option value="habis">Habis</option>
+                </select>
+              </div>
+              <span id="dnc-info-jumlah-barang" class="dnc-jumlah-hasil">0 data</span>
+            </div>
+
+            <div class="dnc-pembungkus-tabel">
+              <table class="dnc-tabel">
+                <thead>
+                  <tr>
+                    <th>Kode Barang</th>
+                    <th>Nama Barang</th>
+                    <th>Kategori</th>
+                    <th>Satuan</th>
+                    <th>Stok Saat Ini</th>
+                    <th>Stok Minimum</th>
+                    <th>Harga Satuan</th>
+                    <th>Lokasi Simpan</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="dnc-tbody-barang"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="dnc-kartu">
+            <h2 class="dnc-judul-kartu">Daftar Kategori Barang</h2>
+            <div class="dnc-pembungkus-tabel">
+              <table class="dnc-tabel">
+                <thead>
+                  <tr>
+                    <th>Kode Kategori</th>
+                    <th>Nama Kategori</th>
+                    <th>Keterangan</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="dnc-tbody-kategori"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- DNC-M3: Barang Masuk -->
+        <section id="menu-DNC-M3" class="dnc-halaman-menu dnc-disembunyikan" aria-label="Barang Masuk">
+          <div class="dnc-kepala-halaman">
+            <div>
+              <h1 class="dnc-judul-halaman">Barang Masuk</h1>
+              <p class="dnc-subjudul-halaman">Catat penambahan stok fisik barang dan telusuri riwayat penerimaan</p>
+            </div>
+            <button type="button" id="dnc-btn-refresh-m3" class="dnc-tombol dnc-tombol-sekunder">
+              <svg class="dnc-ikon" aria-hidden="true"><use href="#icon-refresh"></use></svg>
+              <span>Muat ulang</span>
+            </button>
+          </div>
+
+          <div class="dnc-kartu">
+            <h2 class="dnc-judul-kartu">Form Pencatatan Barang Masuk</h2>
+            <form id="dnc-form-barang-masuk" novalidate>
+              <div class="dnc-grid-dua">
+                <div class="dnc-grup-field">
+                  <label for="dnc-masuk-tanggal" class="dnc-label">Tanggal Transaksi</label>
+                  <input type="date" id="dnc-masuk-tanggal" class="dnc-input" required>
+                </div>
+                <div class="dnc-grup-field">
+                  <label for="dnc-masuk-referensi" class="dnc-label">Nomor Referensi</label>
+                  <input type="text" id="dnc-masuk-referensi" class="dnc-input" placeholder="Contoh: PO-2026-001">
+                </div>
+                <div class="dnc-grup-field">
+                  <label for="dnc-masuk-barang" class="dnc-label">Barang</label>
+                  <select id="dnc-masuk-barang" class="dnc-select" required>
+                    <option value="">Pilih barang</option>
+                  </select>
+                </div>
+                <div class="dnc-grup-field">
+                  <label for="dnc-masuk-jumlah" class="dnc-label">Jumlah</label>
+                  <input type="number" id="dnc-masuk-jumlah" class="dnc-input" min="1" step="1" placeholder="0" required>
+                </div>
+                <div class="dnc-grup-field">
+                  <label for="dnc-masuk-pihak" class="dnc-label">Pihak Terkait / Pemasok</label>
+                  <input type="text" id="dnc-masuk-pihak" class="dnc-input" placeholder="Nama pemasok atau sumber">
+                </div>
+                <div class="dnc-grup-field">
+                  <label for="dnc-masuk-catatan" class="dnc-label">Catatan</label>
+                  <input type="text" id="dnc-masuk-catatan" class="dnc-input" placeholder="Keterangan tambahan">
+                </div>
+              </div>
+              <button type="submit" id="dnc-btn-simpan-masuk" class="dnc-tombol dnc-tombol-utama">Simpan</button>
+            </form>
+          </div>
+
+          <div class="dnc-kartu">
+            <h2 class="dnc-judul-kartu">Riwayat Barang Masuk</h2>
+            <div class="dnc-toolbar">
+              <div class="dnc-filter-kiri">
+                <input type="date" id="dnc-masuk-filter-dari" class="dnc-input" aria-label="Tanggal mulai barang masuk">
+                <input type="date" id="dnc-masuk-filter-sampai" class="dnc-input" aria-label="Tanggal akhir barang masuk">
+                <input type="text" id="dnc-masuk-cari" class="dnc-input" placeholder="Cari barang, referensi, pemasok...">
+              </div>
+              <span id="dnc-info-jumlah-masuk" class="dnc-jumlah-hasil">0 transaksi</span>
+            </div>
+            <div class="dnc-pembungkus-tabel">
+              <table class="dnc-tabel">
+                <thead>
+                  <tr>
+                    <th>Tanggal</th>
+                    <th>No. Referensi</th>
+                    <th>Barang</th>
+                    <th>Jumlah</th>
+                    <th>Stok Sebelum</th>
+                    <th>Stok Sesudah</th>
+                    <th>Pemasok</th>
+                    <th>Catatan</th>
+                  </tr>
+                </thead>
+                <tbody id="dnc-tbody-masuk"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- DNC-M4: Barang Keluar -->
+        <section id="menu-DNC-M4" class="dnc-halaman-menu dnc-disembunyikan" aria-label="Barang Keluar">
+          <div class="dnc-kepala-halaman">
+            <div>
+              <h1 class="dnc-judul-halaman">Barang Keluar</h1>
+              <p class="dnc-subjudul-halaman">Catat pengeluaran stok barang dengan validasi ketersediaan unit</p>
+            </div>
+            <button type="button" id="dnc-btn-refresh-m4" class="dnc-tombol dnc-tombol-sekunder">
+              <svg class="dnc-ikon" aria-hidden="true"><use href="#icon-refresh"></use></svg>
+              <span>Muat ulang</span>
+            </button>
+          </div>
+
+          <div class="dnc-kartu">
+            <h2 class="dnc-judul-kartu">Form Pencatatan Barang Keluar</h2>
+            <form id="dnc-form-barang-keluar" novalidate>
+              <div class="dnc-grid-dua">
+                <div class="dnc-grup-field">
+                  <label for="dnc-keluar-tanggal" class="dnc-label">Tanggal Transaksi</label>
+                  <input type="date" id="dnc-keluar-tanggal" class="dnc-input" required>
+                </div>
+                <div class="dnc-grup-field">
+                  <label for="dnc-keluar-referensi" class="dnc-label">Nomor Referensi</label>
+                  <input type="text" id="dnc-keluar-referensi" class="dnc-input" placeholder="Contoh: OUT-2026-001">
+                </div>
+                <div class="dnc-grup-field">
+                  <label for="dnc-keluar-barang" class="dnc-label">Barang</label>
+                  <select id="dnc-keluar-barang" class="dnc-select" required>
+                    <option value="">Pilih barang</option>
+                  </select>
+                </div>
+                <div class="dnc-grup-field">
+                  <label for="dnc-keluar-jumlah" class="dnc-label">Jumlah</label>
+                  <input type="number" id="dnc-keluar-jumlah" class="dnc-input" min="1" step="1" placeholder="0" required>
+                </div>
+                <div class="dnc-grup-field">
+                  <label for="dnc-keluar-pihak" class="dnc-label">Pihak Terkait / Penerima</label>
+                  <input type="text" id="dnc-keluar-pihak" class="dnc-input" placeholder="Unit kerja atau penerima">
+                </div>
+                <div class="dnc-grup-field">
+                  <label for="dnc-keluar-catatan" class="dnc-label">Catatan</label>
+                  <input type="text" id="dnc-keluar-catatan" class="dnc-input" placeholder="Keterangan pengeluaran">
+                </div>
+              </div>
+              <button type="submit" id="dnc-btn-simpan-keluar" class="dnc-tombol dnc-tombol-utama">Simpan</button>
+            </form>
+          </div>
+
+          <div class="dnc-kartu">
+            <h2 class="dnc-judul-kartu">Riwayat Barang Keluar</h2>
+            <div class="dnc-toolbar">
+              <div class="dnc-filter-kiri">
+                <input type="date" id="dnc-keluar-filter-dari" class="dnc-input" aria-label="Tanggal mulai barang keluar">
+                <input type="date" id="dnc-keluar-filter-sampai" class="dnc-input" aria-label="Tanggal akhir barang keluar">
+                <input type="text" id="dnc-keluar-cari" class="dnc-input" placeholder="Cari barang, penerima, catatan...">
+              </div>
+              <span id="dnc-info-jumlah-keluar" class="dnc-jumlah-hasil">0 transaksi</span>
+            </div>
+            <div class="dnc-pembungkus-tabel">
+              <table class="dnc-tabel">
+                <thead>
+                  <tr>
+                    <th>Tanggal</th>
+                    <th>No. Referensi</th>
+                    <th>Barang</th>
+                    <th>Jumlah</th>
+                    <th>Stok Sebelum</th>
+                    <th>Stok Sesudah</th>
+                    <th>Penerima / Unit</th>
+                    <th>Catatan</th>
+                  </tr>
+                </thead>
+                <tbody id="dnc-tbody-keluar"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- DNC-M5: Riwayat & Pengguna -->
+        <section id="menu-DNC-M5" class="dnc-halaman-menu dnc-disembunyikan" aria-label="Riwayat dan Pengguna">
+          <div class="dnc-kepala-halaman">
+            <div>
+              <h1 class="dnc-judul-halaman">Riwayat &amp; Pengguna</h1>
+              <p class="dnc-subjudul-halaman">Audit log seluruh mutasi stok serta pengelolaan akun pengguna sistem</p>
+            </div>
+            <button type="button" id="dnc-btn-tambah-pengguna" class="dnc-tombol dnc-tombol-utama">
+              <svg class="dnc-ikon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+              <span>Tambah Pengguna</span>
+            </button>
+          </div>
+
+          <div class="dnc-kartu">
+            <h2 class="dnc-judul-kartu">Riwayat Gabungan Mutasi Stok</h2>
+            <div class="dnc-toolbar">
+              <div class="dnc-filter-kiri">
+                <select id="dnc-riwayat-jenis" class="dnc-select" aria-label="Filter jenis mutasi">
+                  <option value="">Semua Jenis</option>
+                  <option value="Masuk">Masuk</option>
+                  <option value="Keluar">Keluar</option>
+                </select>
+                <select id="dnc-riwayat-barang" class="dnc-select" aria-label="Filter barang riwayat">
+                  <option value="">Semua Barang</option>
+                </select>
+                <input type="text" id="dnc-riwayat-cari" class="dnc-input" placeholder="Cari barang, pihak terkait, pencatat...">
+              </div>
+              <span id="dnc-info-jumlah-riwayat" class="dnc-jumlah-hasil">0 mutasi</span>
+            </div>
+            <div class="dnc-pembungkus-tabel">
+              <table class="dnc-tabel">
+                <thead>
+                  <tr>
+                    <th>Tanggal</th>
+                    <th>Jenis</th>
+                    <th>Barang</th>
+                    <th>Jumlah</th>
+                    <th>Stok Sebelum</th>
+                    <th>Stok Sesudah</th>
+                    <th>Pihak Terkait</th>
+                    <th>Dicatat Oleh</th>
+                  </tr>
+                </thead>
+                <tbody id="dnc-tbody-riwayat"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="dnc-kartu">
+            <h2 class="dnc-judul-kartu">Daftar Akun Pengguna</h2>
+            <div class="dnc-pembungkus-tabel">
+              <table class="dnc-tabel">
+                <thead>
+                  <tr>
+                    <th>Nama Lengkap</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="dnc-tbody-pengguna"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="dnc-footer">DigitalNetCare@copyright</footer>
+    </main>
+
+    <nav class="dnc-tabbar-hp" aria-label="Navigasi Bawah">
+      <button type="button" class="dnc-tab-hp aktif" data-menu="DNC-M1">
+        <svg class="dnc-ikon" aria-hidden="true"><use href="#icon-dashboard"></use></svg>
+        <span>Dashboard</span>
+      </button>
+      <button type="button" class="dnc-tab-hp" data-menu="DNC-M2">
+        <svg class="dnc-ikon" aria-hidden="true"><use href="#icon-box"></use></svg>
+        <span>Barang</span>
+      </button>
+      <button type="button" class="dnc-tab-hp" data-menu="DNC-M3">
+        <svg class="dnc-ikon" aria-hidden="true"><use href="#icon-arrow-in"></use></svg>
+        <span>Masuk</span>
+      </button>
+      <button type="button" class="dnc-tab-hp" data-menu="DNC-M4">
+        <svg class="dnc-ikon" aria-hidden="true"><use href="#icon-arrow-out"></use></svg>
+        <span>Keluar</span>
+      </button>
+      <button type="button" class="dnc-tab-hp" id="dnc-btn-buka-lainnya" aria-label="Menu lainnya">
+        <svg class="dnc-ikon" aria-hidden="true"><use href="#icon-more"></use></svg>
+        <span>Lainnya</span>
+      </button>
+    </nav>
+
+    <div id="dnc-sheet-lainnya" class="dnc-sheet-lainnya" role="dialog" aria-modal="true" aria-label="Menu Tambahan">
+      <div class="dnc-sheet-kotak">
+        <button type="button" class="dnc-nav-item" data-menu="DNC-M5">
+          <svg class="dnc-ikon" aria-hidden="true"><use href="#icon-history"></use></svg>
+          <span>Riwayat &amp; Pengguna</span>
+        </button>
+        <button type="button" id="dnc-btn-tutup-lainnya" class="dnc-tombol dnc-tombol-sekunder dnc-penuh">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== BLOK: DNC_MODAL_DAN_TOAST ===== -->
+  <div id="dnc-modal-form" class="dnc-modal dnc-disembunyikan" role="dialog" aria-modal="true" aria-labelledby="dnc-modal-judul">
+    <div class="dnc-modal-kotak">
+      <div class="dnc-modal-kepala">
+        <h3 id="dnc-modal-judul">Form Data</h3>
+        <button type="button" id="dnc-modal-close-x" class="dnc-tombol dnc-tombol-sekunder dnc-tombol-kecil" aria-label="Tutup modal">Tutup</button>
+      </div>
+      <form id="dnc-form-dinamis" novalidate style="display:flex;flex-direction:column;flex:1;overflow:hidden">
+        <div id="dnc-modal-fields" class="dnc-modal-badan"></div>
+        <div class="dnc-modal-kaki">
+          <button type="button" id="dnc-modal-batal" class="dnc-tombol dnc-tombol-sekunder">Batal</button>
+          <button type="submit" id="dnc-modal-simpan" class="dnc-tombol dnc-tombol-utama">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="dnc-modal-konfirmasi" class="dnc-modal dnc-disembunyikan" role="dialog" aria-modal="true" aria-labelledby="dnc-konfirmasi-judul">
+    <div class="dnc-modal-kotak" style="max-width:420px;height:auto">
+      <div class="dnc-modal-kepala">
+        <h3 id="dnc-konfirmasi-judul">Konfirmasi Hapus</h3>
+      </div>
+      <div class="dnc-modal-badan">
+        <p id="dnc-konfirmasi-pesan" style="margin:0"></p>
+      </div>
+      <div class="dnc-modal-kaki">
+        <button type="button" id="dnc-konfirmasi-batal" class="dnc-tombol dnc-tombol-sekunder">Batal</button>
+        <button type="button" id="dnc-konfirmasi-ya" class="dnc-tombol dnc-tombol-bahaya">Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="dnc-toast-container" class="dnc-toast-container" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
